@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>中等學校教檢｜紙筆實戰完整題庫（108–115年）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            paper: { 50: '#FAF9F5', 100: '#F3F0E6', 200: '#E5E0D0', 300: '#D1C9B4' },
+            acad: { 50: '#EDF3F4', 100: '#D5E3E6', 600: '#245863', 700: '#1B434C', 800: '#133138', 900: '#0C2025' },
+            ochre: { 50: '#FDF7EC', 100: '#FAEAD0', 500: '#D47A16', 600: '#B0600C', 700: '#8A4807' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: #FAF9F5;
+      color: #292524;
+    }
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #D1C9B4; border-radius: 9999px; }
+    .exam-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: #fff; }
+    .exam-table th, .exam-table td { border: 1px solid #cbd5e1; padding: 0.45rem 0.6rem; text-align: left; vertical-align: middle; line-height: 1.5; }
+    .exam-table th { background-color: #f1f5f9; font-weight: 700; color: #1e293b; text-align: center; }
+    .blank-cell { background-color: #fef3c7; color: #b45309; font-weight: 700; text-align: center !important; }
+  </style>
+</head>
+<body class="h-[100dvh] w-full overflow-hidden flex flex-col antialiased">
+
+  <!-- 頂部精簡導覽列 -->
+  <header class="bg-acad-800 text-paper-50 shadow-sm shrink-0 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2.5 cursor-pointer min-w-0" id="brand-home">
+      <div class="w-8 h-8 rounded-lg bg-ochre-500 flex items-center justify-center text-white font-serif font-bold text-base shrink-0">
+        教
+      </div>
+      <div class="truncate">
+        <h1 class="font-serif text-sm sm:text-base font-bold tracking-wide text-white truncate">教檢歷屆綜合與問答實戰庫（108–115年）</h1>
+        <p class="text-[10px] sm:text-xs text-acad-100 truncate">紙筆實戰專注版｜完整題目與圖表・自由選取複製・彈窗看擬答</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0 text-xs">
+      <span class="px-2.5 py-1 rounded-lg bg-acad-900/80 text-emerald-300 border border-acad-700 font-semibold">
+        ✓ 已精熟 <strong id="hdr-mastered">0</strong>/<span id="hdr-total">0</span>
+      </span>
+      <button id="btn-export" class="px-2.5 py-1.5 rounded-lg bg-ochre-600 hover:bg-ochre-500 text-white font-semibold transition">
+        匯出複習紀錄 (.txt)
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 視圖一：首頁（平板 9:16 單屏零捲動｜上 2:2:2 三直立卡片 ＋ 下 6.5~7 滿版橫長區） -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="flex-1 min-h-0 flex flex-col justify-between p-3 sm:p-5 gap-3 sm:gap-4 max-w-4xl w-full mx-auto overflow-hidden">
+
+    <!-- 上半部主區（面積 2 : 2 : 2，高度占比約 4.5）：三個直立並排長方形卡片 -->
+    <section class="flex-[4.5] min-h-0 flex flex-col gap-2">
+      <div class="flex items-center justify-between shrink-0 px-0.5">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 bg-ochre-500 rounded-full"></span>
+          <h2 class="font-serif text-sm sm:text-base font-bold text-acad-800">點選科目直立卡片・立即隨機抽題（108–115年）</h2>
+        </div>
+        <span id="active-filter-hint" class="text-[11px] font-bold text-ochre-700 bg-ochre-50 border border-ochre-200 px-2.5 py-0.5 rounded-md">
+          範圍：全部題目
+        </span>
+      </div>
+
+      <div class="flex-1 min-h-0 grid grid-cols-3 gap-2.5 sm:gap-4" id="subject-cards">
+        <!-- JS 動態生成三個不同色系的直立長方形卡片 -->
+      </div>
+    </section>
+
+    <!-- 下半部主區（滿版橫長條區塊，面積約 6.5~7，高度占比約 5.5）：學習狀態與關鍵字搜尋面板 -->
+    <section class="flex-[5.5] min-h-0 bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-paper-200 flex flex-col justify-between gap-2.5 overflow-hidden">
+
+      <div class="flex items-center justify-between gap-2 shrink-0 border-b border-paper-200 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 bg-acad-700 rounded-full"></span>
+          <h3 class="font-serif text-sm sm:text-base font-bold text-acad-800">學習狀態篩選與關鍵字檢索</h3>
+        </div>
+        <span class="text-xs sm:text-sm font-bold text-acad-800 bg-acad-50 border border-acad-200 px-3 py-1 rounded-lg">
+          符合條件：<strong id="search-count" class="text-ochre-600 text-sm sm:text-base">0</strong> 題
+        </span>
+      </div>
+
+      <div class="space-y-1.5 shrink-0">
+        <div class="text-[11px] sm:text-xs font-bold text-stone-500">學習狀態篩選（點選切換抽題與檢視範圍）：</div>
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5" id="status-filter-bar"></div>
+      </div>
+
+      <div class="space-y-1.5 shrink-0">
+        <div class="text-[11px] sm:text-xs font-bold text-stone-500">關鍵字搜尋（支援理論名詞、教育學者、法規條文、圖表題或年度）：</div>
+        <div class="relative flex items-center w-full rounded-xl bg-paper-50 border-2 border-paper-300 focus-within:border-acad-600 focus-within:bg-white px-3.5 py-2.5 sm:py-3 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-stone-400 mr-2.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" id="keyword-input" placeholder="例如：比較表、社會計量、SWOT、雙因子、115..." class="w-full bg-transparent text-xs sm:text-base text-stone-800 outline-none min-w-0" />
+          <button id="btn-clear-search" class="hidden ml-2 px-2 py-0.5 rounded-md bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 shrink-0">✕ 清除</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-4 shrink-0 pt-0.5">
+        <button id="btn-random-filtered" class="py-2.5 sm:py-3 px-4 rounded-xl bg-ochre-600 hover:bg-ochre-500 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+          <span>🎲 依篩選隨機抽一題</span>
+        </button>
+        <button id="btn-search-list" class="py-2.5 sm:py-3 px-4 rounded-xl bg-acad-800 hover:bg-acad-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+          <span>📋 符合題目清單</span>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 視圖二：紙筆實戰出題頁（移除作答框｜整面完整題目＋圖表＋底部固定操作列） -->
+  <!-- ===================================================================== -->
+  <section id="view-practice" class="hidden flex-1 min-h-0 flex flex-col p-2.5 sm:p-4 gap-2.5 max-w-4xl w-full mx-auto overflow-hidden">
+
+    <!-- 整面完整題目卡片（100% 專注紙筆實戰，所有文字皆可 select-text 選取複製上網搜尋） -->
+    <div class="flex-1 min-h-0 bg-white rounded-2xl border border-paper-200 shadow-sm flex flex-col overflow-hidden">
+      <!-- 醒目考題出處橫幅（最上方，支援自由選取複製） -->
+      <div id="prac-source-banner" class="px-3.5 sm:px-5 py-2 bg-acad-800 text-white flex flex-wrap items-center justify-between gap-2 shrink-0 select-text">
+        <div id="prac-source-text" class="text-xs sm:text-sm font-bold tracking-wide text-ochre-100">
+          📌 摘自：115 年度《課程教學與評量》・非選擇第 2 題（配分：10分）
+        </div>
+        <button id="prac-top-status-badge" onclick="togglePracticedCurrent()" title="點擊快速切換已練習狀態" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition cursor-pointer bg-white/10 text-white border-white/30">
+          ⚪ 未練習
+        </button>
+      </div>
+
+      <!-- 題目標頭列 -->
+      <div class="px-3.5 sm:px-5 py-2 bg-paper-100 border-b border-paper-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+          <span id="prac-subject-badge" class="px-2 py-0.5 rounded-md bg-acad-50 text-acad-800 border border-acad-200 text-xs font-bold">
+            科目
+          </span>
+          <span id="prac-year-badge" class="px-2 py-0.5 rounded-md bg-stone-800 text-white text-xs font-bold">
+            115年
+          </span>
+          <span id="prac-num-label" class="text-xs sm:text-sm font-bold text-stone-800">
+            問答第1題
+          </span>
+        </div>
+        <span id="prac-ratio-badge" class="px-2.5 py-0.5 rounded-md bg-ochre-100 text-ochre-700 text-[11px] font-bold">
+          10分｜建議 ≤ 9行（300–450字）
+        </span>
+      </div>
+
+      <!-- 完整題目內容滾動區（允許自由選取複製） -->
+      <div id="prac-q-scroll" class="flex-1 min-h-0 overflow-y-auto thin-scroll p-4 sm:p-6 space-y-4 select-text">
+        <!-- 完整情境閱讀原文 -->
+        <div id="prac-scenario-box" class="hidden rounded-xl bg-ochre-50/70 border border-ochre-200 p-3.5 sm:p-4 space-y-1.5">
+          <div class="text-xs font-bold text-ochre-700 flex items-center gap-1.5">
+            <span>📖 情境閱讀材料（完整原文）</span>
+          </div>
+          <div id="prac-scenario-text" class="text-sm sm:text-base text-stone-800 leading-relaxed whitespace-pre-line"></div>
+        </div>
+
+        <!-- 原生 HTML 表格或 SVG 圖表 -->
+        <div id="prac-visual-box" class="hidden"></div>
+
+        <!-- 完整題幹與配分 -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-acad-700">📝 試題內容：</div>
+          <div id="prac-question-text" class="font-serif text-base sm:text-lg font-bold text-stone-900 leading-loose whitespace-pre-line"></div>
+        </div>
+
+        <!-- 原卷作答格式範例（若有） -->
+        <div id="prac-format-box" class="hidden rounded-xl bg-acad-50/60 border border-acad-200 p-3.5 space-y-1">
+          <div class="text-xs font-bold text-acad-800">📌 原卷作答格式範例：</div>
+          <div id="prac-format-text" class="text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line font-mono"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部固定操作列（永遠可見，絕不被擋住） -->
+    <div class="bg-white rounded-2xl px-2.5 sm:px-4 py-2.5 shadow-sm border border-paper-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-back-home" class="px-2.5 sm:px-3 py-2 rounded-xl bg-paper-100 hover:bg-paper-200 text-stone-800 text-xs sm:text-sm font-bold transition shrink-0">
+          ← 首頁
+        </button>
+        <button id="prac-btn-practiced" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-white border-paper-300 text-stone-600 shrink-0">
+          ⚪ 已練習
+        </button>
+        <button id="prac-btn-star" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-white border-paper-300 text-stone-600 shrink-0">
+          ☆ 待複習
+        </button>
+        <button id="prac-btn-master" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-white border-paper-300 text-stone-600 shrink-0">
+          ○ 已精熟
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-next-random" class="px-3 py-2 rounded-xl bg-acad-100 hover:bg-acad-200 text-acad-900 text-xs sm:text-sm font-bold transition shrink-0">
+          🎲 下一題
+        </button>
+        <button id="btn-open-answer-modal" class="px-3.5 sm:px-5 py-2 rounded-xl bg-ochre-600 hover:bg-ochre-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+          💡 參考回答
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗一：符合條件題目清單 Modal -->
+  <!-- ===================================================================== -->
+  <div id="modal-list" class="hidden fixed inset-0 z-40 bg-stone-900/50 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-xl border border-paper-200 w-full max-w-2xl max-h-[82dvh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 bg-acad-800 text-white flex items-center justify-between shrink-0">
+        <h3 class="font-serif text-sm sm:text-base font-bold">符合篩選條件的試題清單（<span id="modal-list-count">0</span> 題）</h3>
+        <button id="btn-close-list-modal" class="px-2.5 py-1 rounded-lg bg-acad-700 hover:bg-acad-600 text-xs font-bold">✕ 關閉</button>
+      </div>
+      <div id="modal-list-body" class="p-3.5 overflow-y-auto thin-scroll space-y-2.5 flex-1 bg-paper-50"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗二：參考回答 Modal（依 1分≒1行・分小題・彈性1行破題引言呈現） -->
+  <!-- ===================================================================== -->
+  <div id="modal-answer" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-acad-200 w-full max-w-2xl max-h-[86dvh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 bg-acad-800 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 class="font-serif text-sm sm:text-base font-bold truncate">💡 參考回答（1分≒1行・分小題擬答）</h3>
+          <p id="ans-meta-label" class="text-[11px] text-acad-100 truncate">實測字數與行數</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-copy-ans" class="px-2.5 py-1.5 rounded-lg bg-ochre-600 hover:bg-ochre-500 text-white text-xs font-bold transition">
+            📋 複製擬答
+          </button>
+          <button id="btn-close-answer-modal" class="px-2.5 py-1.5 rounded-lg bg-acad-700 hover:bg-acad-600 text-white text-xs font-bold transition">
+            ✕ 關閉
+          </button>
+        </div>
+      </div>
+
+      <div id="ans-modal-body" class="p-4 sm:p-5 overflow-y-auto thin-scroll space-y-3 flex-1 bg-acad-50/40 select-text"></div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 三大考科設定（首頁三個直立並排長方形卡片：2 : 2 : 2 不同色系）
+    // =========================================================================
+    const SUBJECTS = [
+      {
+        id: 1,
+        name: '教育理念與實務',
+        short: '理念實務',
+        desc: '教育哲學・社會學\n教育法規・行政倫理',
+        gradient: 'bg-gradient-to-b from-indigo-700 to-blue-950',
+        border: 'border-indigo-400/50',
+        pill: 'bg-indigo-900/60 border-indigo-400/40 text-indigo-100',
+        barBg: 'bg-indigo-950/60',
+        barFill: 'bg-indigo-300',
+        btnBg: 'bg-white/15 hover:bg-white/25 text-white'
+      },
+      {
+        id: 2,
+        name: '課程教學與評量',
+        short: '課程評量',
+        desc: '課綱設計・教學法\n學習評量・試題分析',
+        gradient: 'bg-gradient-to-b from-emerald-700 to-teal-950',
+        border: 'border-emerald-400/50',
+        pill: 'bg-emerald-900/60 border-emerald-400/40 text-emerald-100',
+        barBg: 'bg-emerald-950/60',
+        barFill: 'bg-emerald-300',
+        btnBg: 'bg-white/15 hover:bg-white/25 text-white'
+      },
+      {
+        id: 3,
+        name: '學習者發展與適性輔導',
+        short: '發展輔導',
+        desc: '發展心理・認知學習\n輔導諮商・特教倫理',
+        gradient: 'bg-gradient-to-b from-amber-700 to-orange-950',
+        border: 'border-amber-400/50',
+        pill: 'bg-amber-900/60 border-amber-400/40 text-amber-100',
+        barBg: 'bg-amber-950/60',
+        barFill: 'bg-amber-300',
+        btnBg: 'bg-white/15 hover:bg-white/25 text-white'
+      }
+    ];
+
+    // =========================================================================
+    // 2. 歷屆真實題庫 BANK（完整題幹、情境原文、HTML表格/SVG圖表、1分1行參考擬答）
+    // =========================================================================
+    const BANK = [
+      // --- 科目一：教育理念與實務 ---
+      {
+        id: 'e-115-3',
+        s: 1,
+        y: '115',
+        num: '非選擇第3題',
+        pts: 10,
+        split: '10分｜(1)6分＋(2)4分（引言1行・總長≤9行）',
+        sc: '',
+        q: '「水青岡國民中小學」是一所全校僅38名學生的偏鄉學校，小班規模使教師常需要跨領域及混齡教學，自然資源與在地文化特色豐富但師資流動率高，且因人力有限，教師常需兼任多重行政的角色。此外，單親、隔代教養比例高，家長參與不積極，部分學生常需支援農忙採收而缺課。近年來，數位科技的發展為偏鄉教師專業成長與家庭學習協助，提供新的管道。同時為提升偏鄉的教育品質，政府提供偏遠地區學校教師久任獎金及相關的計畫補助。\n(1)運用SWOT分析，說明「水青岡國民中小學」所面臨之現有的優勢(Strength)與劣勢(Weakness)各一項；未來的機會(Opportunity)與威脅(Threat)各一項。(6分)\n(2)針對提升「水青岡國民中小學」的教育品質，提出「善用優勢或機會，以減少劣勢或威脅」的兩項行動策略。(4分)',
+        format: '(1) 優勢：______。 劣勢：______。 機會：______。 威脅：______。\n(2) 行動策略一：______。 行動策略二：______。',
+        visualHtml: '',
+        kw: ['SWOT分析', '偏鄉教育', 'SO/WO策略', '久任獎金', '數位科技'],
+        parts: [
+          {
+            label: '【引言破題（約1行）】',
+            color: 'ochre',
+            text: '面對偏鄉小校轉型挑戰，茲透過 SWOT 內外在環境分析並擬定 SO/WO 策略以提升教育品質：'
+          },
+          {
+            label: '(1) 6分（約4.5行）SWOT 環境掃描',
+            color: 'acad',
+            text: '・優勢(S)：小班教學易個別化，且自然資源與在地文化豐富，利於發展校本特色課程。\n・劣勢(W)：師資流動率高，人力有限導致教師須兼任多重行政，壓縮備課與教學時間。\n・機會(O)：數位科技普及提供遠距共備與家庭學習協助，且政府提供久任獎金與計畫補助。\n・威脅(T)：單親與隔代教養比例高、家長參與度低，且學生常因支援農忙而面臨缺課與學力落差。'
+          },
+          {
+            label: '(2) 4分（約3.5行）行動策略',
+            color: 'emerald',
+            text: '・策略一（善用機會減少劣勢）：導入數位科技建立跨校線上共備社群，並結合政府久任獎金與補助聘請行政助理，減輕兼任負荷並穩定師資。\n・策略二（善用優勢與機會減少威脅）：結合在地自然文化開發彈性食農課程，搭配數位載具讓農忙缺課學生進行非同步補學。'
+          }
+        ]
+      },
+      {
+        id: 'e-115-2',
+        s: 1,
+        y: '115',
+        num: '非選擇第2題',
+        pts: 10,
+        split: '10分｜(1)5分＋(2)5分（總長≤9行）',
+        sc: '',
+        q: '下表數據整理自教育部統計處113學年度教師及主管性別比率統計：\n(1)比較從幼兒園到高中階段，從事教師/教保服務人員工作者之性別分布情形(2分)，並根據「性別社會化」的觀點，說明其意涵(3分)。\n(2)比較從幼兒園至高中階段，擔任校長/園長者之性別分布情形(2分)，並根據「性別階層化」的觀點，說明其意涵(3分)。',
+        format: '',
+        visualHtml: `
+          <div class="overflow-x-auto rounded-xl border border-paper-300">
+            <table class="exam-table">
+              <thead>
+                <tr><th>階段</th><th>身分</th><th>男</th><th>女</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="2" class="text-center font-bold">幼兒園</td><td class="text-center">教保服務人員</td><td class="text-center">2.03%</td><td class="text-center">97.97%</td></tr>
+                <tr><td class="text-center">園長*</td><td class="text-center">5.20%</td><td class="text-center">94.80%</td></tr>
+                <tr><td rowspan="2" class="text-center font-bold">國小</td><td class="text-center">教師</td><td class="text-center">27.05%</td><td class="text-center">72.95%</td></tr>
+                <tr><td class="text-center">校長</td><td class="text-center">67.62%</td><td class="text-center">32.38%</td></tr>
+                <tr><td rowspan="2" class="text-center font-bold">國中</td><td class="text-center">教師</td><td class="text-center">31.09%</td><td class="text-center">68.91%</td></tr>
+                <tr><td class="text-center">校長</td><td class="text-center">62.99%</td><td class="text-center">37.01%</td></tr>
+                <tr><td rowspan="2" class="text-center font-bold">高中</td><td class="text-center">教師</td><td class="text-center">40.55%</td><td class="text-center">59.45%</td></tr>
+                <tr><td class="text-center">校長</td><td class="text-center">72.33%</td><td class="text-center">27.67%</td></tr>
+              </tbody>
+            </table>
+            <p class="text-[11px] text-stone-500 px-3 py-1.5 bg-paper-50">*上表幼兒園園長之統計不包含公立國民小學附設幼兒園。</p>
+          </div>
+        `,
+        kw: ['性別社會化', '性別階層化', '玻璃天花板', '職業性別隔離'],
+        parts: [
+          {
+            label: '(1) 5分（約4行）教師性別分布與性別社會化',
+            color: 'acad',
+            text: '・分布比較：從幼兒園（女97.97%）到高中（女59.45%），女性皆佔多數，但隨教育階段上升，女性比率遞減、男性比率由2.03%漸升至40.55%。\n・性別社會化意涵：社會長期將女性塑造成具照顧、溫柔特質，因此幼教與國小等偏重保育階段多由女性擔任；隨階段轉向學科專業，男性比率則隨之提高。'
+          },
+          {
+            label: '(2) 5分（約4.5行）校長/園長分布與性別階層化',
+            color: 'emerald',
+            text: '・分布比較：幼兒園園長以女性為主（94.80%）；但進入國小至高中，男性校長比率驟升並超過六至七成（高中達72.33%），呈現明顯反轉。\n・性別階層化意涵：反映教育場域的「水平與垂直隔離」，男性雖在基層教師屬少數，卻更容易晉升至具決策權與高威望的管理職（玻璃手扶梯效應），女性則面臨玻璃天花板限制。'
+          }
+        ]
+      },
+      {
+        id: 'e-114-1',
+        s: 1,
+        y: '114',
+        num: '非選擇第1題',
+        pts: 10,
+        split: '10分｜(1)6分＋(2)4分（總長≤9行）',
+        sc: '',
+        q: '監視(surveillance)意指使人意識到自身處於被觀看的狀態，是哲學家傅柯(M. Foucault)所提規訓中的方式之一，其與空間的安排有密切關係。根據前述理論並依下圖兩種教室中的座位安排方式回答問題：\n(1)分別說明兩者的監視方式及其效果。(6分)\n(2)擇一說明其適用的教學情境及理由。(4分)',
+        format: '',
+        visualHtml: `
+          <div class="grid grid-cols-2 gap-3 p-3 bg-paper-50 rounded-xl border border-paper-300">
+            <div class="bg-white p-2 rounded-lg border border-stone-200 text-center">
+              <div class="text-xs font-bold text-stone-700 mb-1">圖一：傳統直列式</div>
+              <svg viewBox="0 0 220 150" class="w-full h-auto max-h-40 mx-auto">
+                <rect x="65" y="6" width="90" height="22" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                <text x="110" y="21" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="bold">講桌</text>
+                ${[0,1,2].map(r => [0,1,2,3,4,5].map(c => `<rect x="${20 + c*31}" y="${40 + r*26}" width="18" height="14" rx="2" fill="#e2e8f0" stroke="#475569"/>`).join('')).join('')}
+                <rect x="14" y="122" width="54" height="20" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                <text x="41" y="136" font-size="10" text-anchor="middle" fill="#92400e" font-weight="bold">導師桌</text>
+              </svg>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-stone-200 text-center">
+              <div class="text-xs font-bold text-stone-700 mb-1">圖二：小組圓桌式</div>
+              <svg viewBox="0 0 220 150" class="w-full h-auto max-h-40 mx-auto">
+                ${[[60,45],[160,45],[60,108],[160,108]].map(([cx,cy]) => `
+                  <circle cx="${cx}" cy="${cy}" r="18" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                  ${[0,60,120,180,240,300].map(a => `<circle cx="${cx + 25*Math.cos(a*Math.PI/180)}" cy="${cy + 25*Math.sin(a*Math.PI/180)}" r="4.5" fill="#cbd5e1" stroke="#475569"/>`).join('')}
+                `).join('')}
+              </svg>
+            </div>
+          </div>
+        `,
+        kw: ['傅柯', '規訓權力', '全景敞視', '階層化監視', '自我規訓'],
+        parts: [
+          {
+            label: '(1) 6分（約5行）兩者監視方式與效果',
+            color: 'acad',
+            text: '・圖一（傳統直列式）：屬「由上而下、單向集中監視」，教師在前方講台與後方導師桌形成前後夾擊的全景監控；效果為學生易產生自我規訓、安靜服從與秩序穩定，但抑制同儕互動。\n・圖二（小組圓桌式）：屬「水平式、多向同儕互視」，學生彼此面對面、師生權力界線模糊；效果為透過同儕目光與社會壓力促進參與合作，減少單一教師的威權壓迫感。'
+          },
+          {
+            label: '(2) 4分（約3.5行）適用教學情境與理由',
+            color: 'emerald',
+            text: '・選擇圖二（小組圓桌式），適用於「專題探究」或「合作學習」情境。理由在於課程強調學生自主對話、腦力激盪與共同解決真實問題；水平互視的空間配置能降低威權感、促進想法交流並強化組內責任感（積極互賴）。'
+          }
+        ]
+      },
+      {
+        id: 'e-111-6',
+        s: 1,
+        y: '111',
+        num: '綜合第6題',
+        pts: 4,
+        split: '4分｜(1)2分＋(2)2分（總長≤4行）',
+        sc: '謝老師於民國107年取得某都會區大學師資培育公費生資格，畢業後經公費生分發到臺灣本島一偏遠地區國小附幼任教。教學團隊裡有正式教師、代理教師、教保員、代理教保員，因教學理念不同，大家各行其是，教學效果難以彰顯。再者，校長向教育局(處)申請幼教專業發展輔導計畫，藉由學者專家協助，教師有專業成長，幼兒的行為表現和學習效果亦逐一顯現，謝老師變得願意提出看法與共同參與決策。',
+        q: '根據學校科層化(bureaucratization)與專業化(professionalization)的程度，可將學校組織分為四種類型，如下圖所示。(4分)\n(1)在申請幼教專業發展輔導前，情境中的組織類型較為接近下列哪一種？\n(2)在接受幼教專業發展輔導後，情境中的組織類型較為接近下列哪一種？',
+        format: '',
+        visualHtml: `
+          <div class="p-3 bg-paper-50 rounded-xl border border-paper-300 text-center">
+            <svg viewBox="0 0 320 190" class="w-full max-w-sm mx-auto h-auto">
+              <line x1="60" y1="20" x2="60" y2="160" stroke="#334155" stroke-width="2"/>
+              <line x1="60" y1="160" x2="290" y2="160" stroke="#334155" stroke-width="2"/>
+              <line x1="175" y1="20" x2="175" y2="160" stroke="#94a3b8" stroke-dasharray="4"/>
+              <line x1="60" y1="90" x2="290" y2="90" stroke="#94a3b8" stroke-dasharray="4"/>
+              <text x="32" y="95" font-size="11" fill="#1e293b" font-weight="bold" text-anchor="middle" transform="rotate(-90 32 95)">專業化程度</text>
+              <text x="48" y="32" font-size="10" fill="#475569">高</text>
+              <text x="48" y="155" font-size="10" fill="#475569">低</text>
+              <text x="175" y="180" font-size="11" fill="#1e293b" font-weight="bold" text-anchor="middle">科層化程度（低 → 高）</text>
+              <text x="117" y="55" font-size="12" fill="#0f766e" font-weight="bold" text-anchor="middle">B. 專業型</text>
+              <text x="117" y="72" font-size="9" fill="#475569" text-anchor="middle">(Professional type)</text>
+              <text x="232" y="55" font-size="12" fill="#1e40af" font-weight="bold" text-anchor="middle">A. 韋伯型</text>
+              <text x="232" y="72" font-size="9" fill="#475569" text-anchor="middle">(Weberian type)</text>
+              <text x="117" y="125" font-size="12" fill="#b45309" font-weight="bold" text-anchor="middle">D. 混亂型</text>
+              <text x="117" y="142" font-size="9" fill="#475569" text-anchor="middle">(Chaotic type)</text>
+              <text x="232" y="125" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">C. 威權型</text>
+              <text x="232" y="142" font-size="9" fill="#475569" text-anchor="middle">(Authoritarian type)</text>
+            </svg>
+          </div>
+        `,
+        kw: ['專業型', '混亂型', '科層化', '專業化'],
+        parts: [
+          {
+            label: '(1) 2分（約1.5行）輔導前：D. 混亂型',
+            color: 'acad',
+            text: '輔導前團隊成員各行其是、缺乏對話且教學效果不彰，顯示規章統合（科層化）與共同專業知能（專業化）皆低，接近「D. 混亂型」。'
+          },
+          {
+            label: '(2) 2分（約1.5行）輔導後：B. 專業型',
+            color: 'emerald',
+            text: '輔導後教師專業成長顯著，並願意分享心得與共同參與決策，屬於「高專業化、低科層化」的「B. 專業型」組織。'
+          }
+        ]
+      },
+
+      // --- 科目二：課程教學與評量 ---
+      {
+        id: 'c-115-2',
+        s: 2,
+        y: '115',
+        num: '非選擇第2題',
+        pts: 10,
+        split: '10分｜引言1行 ＋ 表格 A～F 六格（總長≤9行）',
+        sc: '',
+        q: '請完成下表有關結構式探究和開放式探究教學的比較（在答案卷中標註 A、B、C、D、E、F，並分別寫出答案）。(10分)',
+        format: 'A：______  B：______\nC：______  D：______  E：______  F：______',
+        visualHtml: `
+          <div class="overflow-x-auto rounded-xl border border-paper-300">
+            <table class="exam-table">
+              <thead>
+                <tr>
+                  <th class="w-1/4">面向 ＼ 類型</th>
+                  <th class="w-[37.5%]">結構式探究教學</th>
+                  <th class="w-[37.5%]">開放式探究教學</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-center">教師角色</td>
+                  <td class="text-center">主導者</td>
+                  <td class="text-center">引導者和諮詢者</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-center">問題來源與探究歷程</td>
+                  <td class="blank-cell">A</td>
+                  <td class="blank-cell">B</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-center" rowspan="2">適用學生的特質<br/>（兩項）</td>
+                  <td class="blank-cell">C</td>
+                  <td class="blank-cell">E</td>
+                </tr>
+                <tr>
+                  <td class="blank-cell">D</td>
+                  <td class="blank-cell">F</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        kw: ['結構式探究', '開放式探究', '先備知識', '自主學習'],
+        parts: [
+          {
+            label: '【引言破題（約1行）】',
+            color: 'ochre',
+            text: '依學生自主程度差異，茲就「問題與歷程」及「適用學生特質」比較結構式與開放式探究如下：'
+          },
+          {
+            label: 'A、B（約3行）問題來源與探究歷程',
+            color: 'acad',
+            text: '・A（結構式）：由教師直接提供探究問題與標準操作步驟，學生依循教師設計的流程蒐集資料、分析並歸納結論。\n・B（開放式）：由學生自行發掘並界定感興趣的探究問題，並獨立規劃研究步驟、蒐集證據及提出解釋。'
+          },
+          {
+            label: 'C～F（約4行）適用學生的特質（各兩項）',
+            color: 'emerald',
+            text: '・結構式（C、D）：C. 缺乏探究經驗或先備知識較薄弱的初學者；D. 自主學習能力尚待建立、需要明確步驟引導與鷹架支持的學生。\n・開放式（E、F）：E. 具備豐富先備知識與成熟探究技能的學生；F. 學習動機強、高度自律且擅長獨立思考與問題解決的學生。'
+          }
+        ]
+      },
+      {
+        id: 'c-115-4',
+        s: 2,
+        y: '115',
+        num: '綜合第4～7題',
+        pts: 20,
+        split: '綜合題組｜第4題4分・第5題4分・第6題8分・第7題4分',
+        sc: '星星中學開設「跨領域探究與實作：高齡社會」的校訂必修課程，並安排吳老師與林老師各自分別授課。在期末的校訂課程發展小組會議上，小組成員就該課程的學生學習評量結果（如下表）進行討論。\n吳老師：「我認為學生應具備扎實且嚴謹的學科知識後，才能有效進行跨領域探究，所以我在課程內容理解上著力較多，得分比較高。」\n林老師：「我透過實作讓學生自行建構知識與意義，並利用貼近學生經驗的問題，鼓勵學生探索，因此較能引發學生的學習興趣。」\n教務主任總結大家發言後，提議：「兩位老師的課程設計各有特色，但該門課的『跨領域課程統整性』和促進『跨領域教師協作』兩方面均有提升空間。此外，該課程除了評量內容理解和學習興趣外，也應針對學生探究技能進行評量。」',
+        q: '4. 為提升該門課的「跨領域課程統整性」，請提出一項課程設計的建議。(4分)\n5. 請提出一項該校可以促進「跨領域教師協作」的方式，並說明做法。(4分)\n6. (1)提出一個能兼顧「跨領域學習、內容理解與學習興趣」的教學法並說明理由。(4分)\n   (2)根據所提出的教學法，設計一個學習活動。(4分)\n7. 針對「探究技能」提出一項評量方式，並說明具體做法。(4分)',
+        format: '',
+        visualHtml: `
+          <div class="overflow-x-auto rounded-xl border border-paper-300">
+            <table class="exam-table">
+              <thead>
+                <tr><th>授課教師 ＼ 評量向度（5點量表）</th><th>內容理解</th><th>學習興趣</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-center font-bold">吳老師</td><td class="text-center font-bold text-acad-800">4.5</td><td class="text-center text-rose-700">2.8</td></tr>
+                <tr><td class="text-center font-bold">林老師</td><td class="text-center text-rose-700">3.0</td><td class="text-center font-bold text-emerald-700">4.2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        kw: ['跨領域統整', '協同教學', '專題導向學習PBL', '實作評量'],
+        parts: [
+          {
+            label: '4 & 5（約4行）統整性建議與教師協作',
+            color: 'acad',
+            text: '・第4題（統整性）：改採「大概念（Big Idea）」或真實議題為核心（如設計高齡友善社區），將各科知識整合於同一專題任務中，避免兩位老師各教各的。\n・第5題（教師協作）：成立跨領域「教師專業學習社群（PLC）」並實施協同教學，定期共同備課、議課與分工指導學生專題。'
+          },
+          {
+            label: '6（約3.5行）教學法與學習活動設計',
+            color: 'ochre',
+            text: '・(1)教學法：專題導向學習（PBL），理由是能從貼近生活的高齡議題出發維持興趣，同時在產出方案時必須運用嚴謹學科知識，兼顧兩者。\n・(2)學習活動：讓學生分組訪談社區長者，結合健康照護知識與空間設計，產出「校園／社區無障礙改善提案」。'
+          },
+          {
+            label: '7（約1.5行）探究技能評量方式',
+            color: 'emerald',
+            text: '採用「實作評量搭配評分規準（Rubrics）」，依據學生在問題界定、資料蒐集、分析推論及發表反思等探究歷程的表現給予具體等級回饋。'
+          }
+        ]
+      },
+      {
+        id: 'c-114-3',
+        s: 2,
+        y: '114',
+        num: '非選擇第3題',
+        pts: 10,
+        split: '10分｜引言1行 ＋ A～D 四項任務（總長≤9行）',
+        sc: '',
+        q: '「設計思考」(design thinking)強調使用者為中心，以解決使用者面臨的問題，其程序為：同理(empathize)、定義(define)、發想(ideate)、原型(prototype)及測試(test)五步驟。結合學生為中心的課程理念，若教師運用此五步驟進行課程發展，前四步驟的課程發展任務為何（在答案卷中標註 A、B、C、D，並分別寫出答案）？(10分)',
+        format: '',
+        visualHtml: `
+          <div class="overflow-x-auto rounded-xl border border-paper-300">
+            <table class="exam-table">
+              <thead>
+                <tr><th class="w-1/4">步驟</th><th>課程發展任務</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-center font-bold">同理 (empathize)</td><td class="blank-cell">A</td></tr>
+                <tr><td class="text-center font-bold">定義 (define)</td><td class="blank-cell">B</td></tr>
+                <tr><td class="text-center font-bold">發想 (ideate)</td><td class="blank-cell">C</td></tr>
+                <tr><td class="text-center font-bold">原型 (prototype)</td><td class="blank-cell">D</td></tr>
+                <tr><td class="text-center font-bold">測試 (test)</td><td>在教學現場測試課程方案，觀察學習者的狀況和反應，並根據回饋進行調整，以確認課程方案是否可以回應其需求。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        kw: ['設計思考', '同理心', '學生為中心', '原型製作'],
+        parts: [
+          {
+            label: '【引言破題（約1行）】',
+            color: 'ochre',
+            text: '將設計思考導入以學生為中心的課程發展，前四步驟之核心任務依序如下：'
+          },
+          {
+            label: 'A 同理・B 定義（約3.5行）',
+            color: 'acad',
+            text: '・A（同理）：透過觀察、訪談或問卷深入了解學生的學習興趣、先備經驗、生活脈絡與真實學習困境，掌握學習者的核心需求。\n・B（定義）：彙整並分析蒐集到的學生需求資料，收斂並精準界定課程所要解決的核心教學問題與預期達成的學習目標。'
+          },
+          {
+            label: 'C 發想・D 原型（約3.5行）',
+            color: 'emerald',
+            text: '・C（發想）：教師社群進行腦力激盪，跳脫框架提出多元、具創意的教學活動、教材主題、評量方式與跨領域整合構想。\n・D（原型）：篩選可行構想，將其轉化為具體、可試教的課程初稿，例如編寫單元教案、製作學習單或數位互動教具模型。'
+          }
+        ]
+      },
+
+      // --- 科目三：學習者發展與適性輔導 ---
+      {
+        id: 'g-114-2',
+        s: 3,
+        y: '114',
+        num: '非選擇第2題',
+        pts: 10,
+        split: '10分｜引言1行 ＋ 表格 A～F 六格（總長≤9行）',
+        sc: '',
+        q: '人類長期記憶中的知識分為陳述性知識(declarative knowledge)、程序性知識(procedural knowledge)、及自我調整的知識(self-regulatory knowledge)/條件性知識(conditional knowledge)。舉例說明這三種知識並提出可增進該種知識的具體做法。(10分)',
+        format: '在答案卷中標註 A、B、C、D、E、F，並分別寫出答案。',
+        visualHtml: `
+          <div class="overflow-x-auto rounded-xl border border-paper-300">
+            <table class="exam-table">
+              <thead>
+                <tr><th class="w-1/4">知識類型</th><th>舉例</th><th>增進知識的具體做法</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-center font-bold">陳述性知識</td><td class="blank-cell">A</td><td class="blank-cell">B</td></tr>
+                <tr><td class="text-center font-bold">程序性知識</td><td class="blank-cell">C</td><td class="blank-cell">D</td></tr>
+                <tr><td class="text-center font-bold">自我調整／條件性知識</td><td class="blank-cell">E</td><td class="blank-cell">F</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        kw: ['陳述性知識', '程序性知識', '條件性知識', '長期記憶'],
+        parts: [
+          {
+            label: '【引言破題（約1行）】',
+            color: 'ochre',
+            text: '依認知心理學長期記憶分類，三種知識之實例與增進策略分述如下：'
+          },
+          {
+            label: 'A～D（約4.5行）陳述性與程序性知識',
+            color: 'acad',
+            text: '・A（舉例）：知道「三角形內角和是180度」或歷史事件年代（事實與概念）。\n・B（做法）：運用精緻化策略（連結生活經驗、舉例）或組織化（心智圖）加深編碼。\n・C（舉例）：知道「如何使用量角器測量角度」或撰寫程式迴圈的步驟（如何做）。\n・D（做法）：透過教師示範、步驟分解與大量情境實作練習，促進自動化熟練。'
+          },
+          {
+            label: 'E、F（約3行）自我調整／條件性知識',
+            color: 'emerald',
+            text: '・E（舉例）：知道解應用題時「何時該用方程式、何時該畫圖」及監控自己是否卡關。\n・F（做法）：引導學生進行後設認知反思、撰寫學習日誌，練習依據任務情境選擇並調整策略。'
+          }
+        ]
+      },
+      {
+        id: 'g-110-9',
+        s: 3,
+        y: '110',
+        num: '綜合第9題',
+        pts: 5,
+        split: '5分｜分組名單 ＋ 理由說明（總長≤5行）',
+        sc: '八年級的萱萱、伶伶、珮珮、依依和倩倩是班上眾所皆知的小團體，自稱「五朵花」。平時吃午餐、做報告總是形影不離，但萱萱和伶伶最近鬧得很不愉快，起因是在下個月畢業旅行的分組裡，誰也不想被邊緣化。住宿安排為四個人一間房，勢必有一個人得排到其他組別。於是萱萱和伶伶各自拉攏其他同伴，公開排擠對方。',
+        q: '導師發現「五朵花」的關係因畢業旅行分組產生變化，便利用社會計量技術分析全班12位女生的人際網絡如下圖。依據下圖，幫導師將12位女生分成3組（每組4人），並說明理由。(5分)',
+        format: '',
+        visualHtml: `
+          <div class="p-3 bg-paper-50 rounded-xl border border-paper-300 text-center">
+            <svg viewBox="0 0 380 210" class="w-full max-w-md mx-auto h-auto">
+              <!-- 五朵花虛線圈 -->
+              <ellipse cx="145" cy="95" rx="85" ry="62" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <text x="145" y="168" font-size="9" fill="#b45309" text-anchor="middle" font-weight="bold">虛線內為「五朵花」小團體</text>
+              <!-- 連線 -->
+              <g stroke="#475569" stroke-width="1.4">
+                <line x1="78" y1="68" x2="40" y2="110"/>
+                <line x1="78" y1="68" x2="108" y2="118"/>
+                <line x1="78" y1="68" x2="185" y2="95"/>
+                <line x1="150" y1="45" x2="108" y2="118"/>
+                <line x1="150" y1="45" x2="185" y2="95"/>
+                <line x1="108" y1="118" x2="40" y2="110"/>
+                <line x1="108" y1="118" x2="142" y2="132"/>
+                <line x1="108" y1="118" x2="118" y2="178"/>
+                <line x1="142" y1="132" x2="185" y2="95"/>
+                <line x1="142" y1="132" x2="118" y2="178"/>
+                <line x1="142" y1="132" x2="215" y2="138"/>
+                <line x1="185" y1="95" x2="215" y2="138"/>
+                <line x1="185" y1="95" x2="258" y2="95"/>
+                <line x1="258" y1="95" x2="305" y2="62"/>
+                <line x1="258" y1="95" x2="348" y2="85"/>
+                <line x1="305" y1="62" x2="335" y2="35"/>
+                <line x1="305" y1="62" x2="348" y2="85"/>
+                <line x1="335" y1="35" x2="348" y2="85"/>
+              </g>
+              <!-- 節點 -->
+              ${[
+                [78,68,'萱萱',true],[150,45,'伶伶',true],[108,118,'依依',true],[142,132,'珮珮',true],[185,95,'倩倩',true],
+                [40,110,'琪琪',false],[118,178,'巧巧',false],[215,138,'芸芸',false],
+                [258,95,'言言',false],[305,62,'小潔',false],[335,35,'妞妞',false],[348,85,'白白',false]
+              ].map(([x,y,name,isCore]) => `
+                <circle cx="${x}" cy="${y}" r="14" fill="${isCore ? '#d1d5db' : '#ffffff'}" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="${x}" y="${y+3.5}" font-size="9" text-anchor="middle" fill="#0f172a" font-weight="bold">${name}</text>
+              `).join('')}
+            </svg>
+            <p class="text-[11px] text-stone-500 mt-1">註：圖內連線表示兩人互選對方為同一組（雙箭號）。</p>
+          </div>
+        `,
+        kw: ['社會計量', '互選連結', '拆解衝突', '正向同儕'],
+        parts: [
+          {
+            label: '分組名單（約2行・每組4人）',
+            color: 'acad',
+            text: '・第一組：言言、小潔、妞妞、白白。\n・第二組：萱萱、琪琪、依依、巧巧。\n・第三組：伶伶、倩倩、珮珮、芸芸。'
+          },
+          {
+            label: '分組理由（約2.5行）',
+            color: 'emerald',
+            text: '① 依社會計量互選原則，言言、小潔、妞妞、白白四人內部緊密連結且獨立，故自成一組。② 將處於衝突中的萱萱與伶伶分開以降低對立，同時各自保留與其互選的好友（萱萱搭配琪琪與依依；伶伶搭配倩倩與珮珮），並納入邊緣的巧巧與芸芸，避免有人被孤立。'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 狀態管理與 LocalStorage 持久化（key: tqe_paper_mode_final_v2）
+    // =========================================================================
+    const STORAGE_KEY = 'tqe_paper_mode_final_v2';
+    let state = {
+      practiced: {},
+      mastered: {},
+      starred: {},
+      seenInRound: { 1: [], 2: [], 3: [] }
+    };
+
+    let activeSubjectId = 1;
+    let currentQuestionId = null;
+    let statusFilter = 'all';
+    let searchKeyword = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.practiced = parsed.practiced || {};
+          state.mastered = parsed.mastered || {};
+          state.starred = parsed.starred || {};
+          state.seenInRound = parsed.seenInRound || { 1: [], 2: [], 3: [] };
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.error(e); }
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-800' : (type === 'warn' ? 'bg-ochre-700' : 'bg-acad-800');
+      el.className = `${bg} text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-lg transition-all duration-300 opacity-0 translate-y-2`;
+      el.textContent = msg;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    function countChars(text) {
+      return (text || '').replace(/\s+/g, '').length;
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // =========================================================================
+    // 4. 首頁渲染（上 2:2:2 三直立不同色長方形卡片 ＋ 下 6.5~7 滿版橫長檢索區）
+    // =========================================================================
+    function getFilteredQuestions(subjectId = null) {
+      const kw = searchKeyword.trim().toLowerCase();
+      return BANK.filter(q => {
+        if (subjectId !== null && q.s !== subjectId) return false;
+        const isPracticed = !!state.practiced[q.id];
+        const isMastered = !!state.mastered[q.id];
+        const isStarred = !!state.starred[q.id];
+
+        if (statusFilter === 'unpracticed' && (isPracticed || isMastered || isStarred)) return false;
+        if (statusFilter === 'practiced' && !isPracticed) return false;
+        if (statusFilter === 'starred' && !isStarred) return false;
+        if (statusFilter === 'mastered' && !isMastered) return false;
+
+        if (kw) {
+          const subName = SUBJECTS.find(s => s.id === q.s)?.name || '';
+          const partsText = q.parts.map(p => p.text).join(' ');
+          const haystack = `${subName} ${q.y} ${q.num} ${q.sc || ''} ${q.q} ${partsText} ${q.kw.join(' ')}`.toLowerCase();
+          if (!haystack.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderHome() {
+      const total = BANK.length;
+      const practicedCount = BANK.filter(q => state.practiced[q.id]).length;
+      const masteredCount = BANK.filter(q => state.mastered[q.id]).length;
+      const starredCount = BANK.filter(q => state.starred[q.id]).length;
+      const unpracticedCount = BANK.filter(q => !state.practiced[q.id] && !state.mastered[q.id] && !state.starred[q.id]).length;
+
+      document.getElementById('hdr-total').textContent = total;
+      document.getElementById('hdr-mastered').textContent = masteredCount;
+
+      const statusOptions = [
+        { key: 'all', label: '全部', count: total, activeCls: 'bg-acad-800 text-white border-acad-800' },
+        { key: 'unpracticed', label: '⚪ 未練習', count: unpracticedCount, activeCls: 'bg-stone-700 text-white border-stone-700' },
+        { key: 'practiced', label: '📝 已練習', count: practicedCount, activeCls: 'bg-sky-700 text-white border-sky-700' },
+        { key: 'starred', label: '★ 待複習', count: starredCount, activeCls: 'bg-ochre-600 text-white border-ochre-600' },
+        { key: 'mastered', label: '✓ 已精熟', count: masteredCount, activeCls: 'bg-emerald-700 text-white border-emerald-700' }
+      ];
+
+      document.getElementById('status-filter-bar').innerHTML = statusOptions.map(opt => {
+        const isActive = statusFilter === opt.key;
+        return `
+          <button onclick="setStatusFilter('${opt.key}')" class="rounded-xl py-2.5 sm:py-3 px-1 sm:px-2 flex flex-col items-center justify-center text-center border transition ${isActive ? opt.activeCls + ' shadow-xs' : 'bg-paper-50 hover:bg-paper-100 text-stone-700 border-paper-300'}">
+            <span class="text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap">${opt.label}</span>
+            <span class="text-[10px] sm:text-xs mt-0.5 ${isActive ? 'opacity-90' : 'text-stone-500'}">${opt.count} 題</span>
+          </button>
+        `;
+      }).join('');
+
+      const statusLabels = {
+        all: '全部題目', unpracticed: '⚪ 未練習', practiced: '📝 已練習', starred: '★ 待複習', mastered: '✓ 已精熟'
+      };
+      const kwHint = searchKeyword.trim() ? ` ＋「${searchKeyword.trim()}」` : '';
+      document.getElementById('active-filter-hint').textContent = `範圍：${statusLabels[statusFilter]}${kwHint}`;
+
+      document.getElementById('search-count').textContent = getFilteredQuestions().length;
+
+      document.getElementById('subject-cards').innerHTML = SUBJECTS.map(sub => {
+        const subAll = BANK.filter(q => q.s === sub.id);
+        const subMatched = getFilteredQuestions(sub.id);
+        const subDone = subAll.filter(q => state.practiced[q.id] || state.mastered[q.id]).length;
+        const pct = subAll.length ? Math.round((subDone / subAll.length) * 100) : 0;
+
+        return `
+          <button onclick="startRandomSubject(${sub.id})" class="group relative rounded-2xl ${sub.gradient} border-2 ${sub.border} p-3 sm:p-5 text-white shadow-md hover:shadow-xl active:scale-[0.99] transition-all flex flex-col justify-between items-center text-center h-full overflow-hidden">
+            <span class="px-2 py-0.5 rounded-full border ${sub.pill} text-[10px] sm:text-xs font-bold tracking-wider">
+              108–115歷屆
+            </span>
+            <div class="my-auto py-2 flex flex-col items-center gap-2">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/15 flex items-center justify-center font-serif text-lg sm:text-2xl font-bold shadow-inner">
+                ${sub.short.slice(0, 1)}
+              </div>
+              <h3 class="font-serif text-base sm:text-xl font-bold tracking-wide leading-snug text-white">
+                ${sub.name}
+              </h3>
+              <p class="text-[10px] sm:text-xs text-white/75 whitespace-pre-line leading-relaxed hidden sm:block">
+                ${sub.desc}
+              </p>
+            </div>
+            <div class="w-full space-y-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[10px] sm:text-xs font-semibold text-white/90">
+                  <span>已練習 ${subDone}/${subAll.length}</span>
+                  <span>符合 ${subMatched.length} 題</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full ${sub.barBg} overflow-hidden">
+                  <div class="h-full ${sub.barFill} transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+              <div class="w-full py-2 px-2 rounded-xl ${sub.btnBg} text-[11px] sm:text-xs font-bold tracking-wide transition">
+                🎲 隨機抽題
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. 視圖切換與出題邏輯（整面完整題目＋跳出視窗參考回答）
+    // =========================================================================
+    function switchView(view) {
+      document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
+      document.getElementById('view-practice').classList.toggle('hidden', view !== 'practice');
+      if (view === 'home') renderHome();
+    }
+
+    function startRandomSubject(subjectId) {
+      activeSubjectId = subjectId;
+      const ok = pickNextRandomQuestion(subjectId);
+      if (ok) switchView('practice');
+    }
+
+    function openSpecificQuestion(qId) {
+      const q = BANK.find(item => item.id === qId);
+      if (!q) return;
+      activeSubjectId = q.s;
+      currentQuestionId = q.id;
+      document.getElementById('modal-list').classList.add('hidden');
+      renderPracticeQuestion(q);
+      switchView('practice');
+    }
+
+    function pickNextRandomQuestion(subjectId) {
+      let pool = getFilteredQuestions(subjectId);
+      if (pool.length === 0) {
+        pool = BANK.filter(q => q.s === subjectId);
+        if (statusFilter !== 'all' || searchKeyword.trim()) {
+          showToast('該科無符合篩選條件題目，已從該科全部題庫隨機抽題', 'warn');
+        }
+      }
+      if (pool.length === 0) return false;
+
+      let seen = state.seenInRound[subjectId] || [];
+      let candidates = pool.filter(q => !seen.includes(q.id) && !state.mastered[q.id]);
+      if (candidates.length === 0) candidates = pool.filter(q => !seen.includes(q.id));
+      if (candidates.length === 0) {
+        seen = [];
+        state.seenInRound[subjectId] = [];
+        candidates = pool.filter(q => q.id !== currentQuestionId);
+        if (candidates.length === 0) candidates = pool;
+      }
+
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      state.seenInRound[subjectId] = [...seen, chosen.id];
+      saveState();
+
+      currentQuestionId = chosen.id;
+      renderPracticeQuestion(chosen);
+      return true;
+    }
+
+    function renderPracticeQuestion(q) {
+      const subObj = SUBJECTS.find(s => s.id === q.s);
+      document.getElementById('prac-source-text').textContent = `📌 摘自：${q.y} 年度《${subObj.name}》・${q.num}（配分：${q.pts}分）`;
+      document.getElementById('prac-subject-badge').textContent = subObj.name;
+      document.getElementById('prac-year-badge').textContent = `${q.y}年`;
+      document.getElementById('prac-num-label').textContent = q.num;
+      document.getElementById('prac-ratio-badge').textContent = q.split;
+
+      const isPracticed = !!state.practiced[q.id];
+      const isMastered = !!state.mastered[q.id];
+      const isStarred = !!state.starred[q.id];
+
+      const topBadge = document.getElementById('prac-top-status-badge');
+      if (isMastered) {
+        topBadge.textContent = '✓ 已精熟';
+        topBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition cursor-pointer bg-emerald-600 text-white border-emerald-400';
+      } else if (isStarred) {
+        topBadge.textContent = '★ 待複習';
+        topBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition cursor-pointer bg-ochre-600 text-white border-ochre-400';
+      } else if (isPracticed) {
+        topBadge.textContent = '📝 已練習';
+        topBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition cursor-pointer bg-sky-600 text-white border-sky-400';
+      } else {
+        topBadge.textContent = '⚪ 未練習';
+        topBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition cursor-pointer bg-white/10 text-white border-white/30';
+      }
+
+      const practicedBtn = document.getElementById('prac-btn-practiced');
+      const starBtn = document.getElementById('prac-btn-star');
+      const masterBtn = document.getElementById('prac-btn-master');
+
+      practicedBtn.className = `px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition shrink-0 ${isPracticed ? 'bg-sky-50 border-sky-300 text-sky-800' : 'bg-white border-paper-300 text-stone-600'}`;
+      practicedBtn.textContent = isPracticed ? '📝 已練習' : '⚪ 已練習';
+
+      starBtn.className = `px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition shrink-0 ${isStarred ? 'bg-ochre-50 border-ochre-300 text-ochre-700' : 'bg-white border-paper-300 text-stone-600'}`;
+      starBtn.textContent = isStarred ? '★ 待複習' : '☆ 待複習';
+
+      masterBtn.className = `px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition shrink-0 ${isMastered ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-paper-300 text-stone-600'}`;
+      masterBtn.textContent = isMastered ? '✓ 已精熟' : '○ 已精熟';
+
+      // 情境閱讀材料
+      const scBox = document.getElementById('prac-scenario-box');
+      if (q.sc) {
+        scBox.classList.remove('hidden');
+        document.getElementById('prac-scenario-text').textContent = q.sc;
+      } else {
+        scBox.classList.add('hidden');
+      }
+
+      // 原生 HTML 表格或 SVG 圖表
+      const visualBox = document.getElementById('prac-visual-box');
+      if (q.visualHtml) {
+        visualBox.classList.remove('hidden');
+        visualBox.innerHTML = q.visualHtml;
+      } else {
+        visualBox.classList.add('hidden');
+        visualBox.innerHTML = '';
+      }
+
+      // 完整題幹
+      document.getElementById('prac-question-text').textContent = q.q;
+
+      // 作答格式範例
+      const fmtBox = document.getElementById('prac-format-box');
+      if (q.format) {
+        fmtBox.classList.remove('hidden');
+        document.getElementById('prac-format-text').textContent = q.format;
+      } else {
+        fmtBox.classList.add('hidden');
+      }
+
+      document.getElementById('prac-q-scroll').scrollTop = 0;
+
+      // 預先準備彈窗參考回答內容
+      const fullAnsText = q.parts.map(p => `${p.label}\n${p.text}`).join('\n\n');
+      const ansChars = countChars(fullAnsText);
+      const ansLines = (ansChars / 42).toFixed(1);
+      document.getElementById('ans-meta-label').textContent = `${subObj.name}｜${q.y}年 ${q.num}｜實測 ${ansChars} 字（約 ${ansLines} 行）`;
+
+      document.getElementById('ans-modal-body').innerHTML = `
+        ${q.parts.map(p => {
+          const borderCol = p.color === 'ochre' ? 'border-ochre-500' : (p.color === 'emerald' ? 'border-emerald-600' : 'border-acad-600');
+          const titleCol = p.color === 'ochre' ? 'text-ochre-700' : (p.color === 'emerald' ? 'text-emerald-800' : 'text-acad-800');
+          return `
+            <div class="rounded-xl bg-white p-3.5 border-l-4 ${borderCol} shadow-2xs space-y-1">
+              <div class="text-xs font-bold ${titleCol}">${escapeHtml(p.label)}</div>
+              <p class="text-xs sm:text-sm text-stone-800 leading-relaxed whitespace-pre-line">${escapeHtml(p.text)}</p>
+            </div>
+          `;
+        }).join('')}
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-acad-200/70">
+          <span class="text-xs font-bold text-stone-600">🔑 閱卷給分關鍵字：</span>
+          ${q.kw.map(k => `<span class="px-2 py-0.5 rounded-full bg-white border border-acad-200 text-acad-800 text-[11px] font-semibold">${escapeHtml(k)}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 事件綁定
+    // =========================================================================
+    document.getElementById('brand-home').addEventListener('click', () => switchView('home'));
+    document.getElementById('btn-back-home').addEventListener('click', () => switchView('home'));
+    document.getElementById('btn-next-random').addEventListener('click', () => pickNextRandomQuestion(activeSubjectId));
+
+    function setStatusFilter(key) {
+      statusFilter = key;
+      renderHome();
+    }
+
+    const kwInput = document.getElementById('keyword-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    kwInput.addEventListener('input', () => {
+      searchKeyword = kwInput.value;
+      clearSearchBtn.classList.toggle('hidden', searchKeyword.length === 0);
+      renderHome();
+    });
+    kwInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') openFilteredListModal();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      kwInput.value = '';
+      searchKeyword = '';
+      clearSearchBtn.classList.add('hidden');
+      renderHome();
+    });
+
+    document.getElementById('btn-random-filtered').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (list.length === 0) {
+        showToast('沒有符合目前篩選條件的題目！', 'warn');
+        return;
+      }
+      const chosen = list[Math.floor(Math.random() * list.length)];
+      openSpecificQuestion(chosen.id);
+    });
+
+    function openFilteredListModal() {
+      const list = getFilteredQuestions();
+      document.getElementById('modal-list-count').textContent = list.length;
+      const body = document.getElementById('modal-list-body');
+
+      if (list.length === 0) {
+        body.innerHTML = `<div class="py-10 text-center text-sm text-stone-500">找不到符合條件的試題</div>`;
+      } else {
+        body.innerHTML = list.map(q => {
+          const subName = SUBJECTS.find(s => s.id === q.s)?.name || '';
+          const isPracticed = !!state.practiced[q.id];
+          const isMastered = !!state.mastered[q.id];
+          const isStarred = !!state.starred[q.id];
+          const statusTags = [
+            isPracticed ? '<span class="text-sky-700">📝已練習</span>' : '',
+            isStarred ? '<span class="text-ochre-600">★待複習</span>' : '',
+            isMastered ? '<span class="text-emerald-700">✓已精熟</span>' : ''
+          ].filter(Boolean).join(' ');
+          return `
+            <div onclick="openSpecificQuestion('${q.id}')" class="cursor-pointer bg-white hover:border-acad-600 border border-paper-200 rounded-xl p-3 transition shadow-2xs space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span class="text-acad-800">${subName}｜${q.y}年 ${q.num} ${q.visualHtml ? '📊' : ''}</span>
+                <span>${statusTags || '<span class="text-stone-400">⚪未練習</span>'}</span>
+              </div>
+              <p class="text-xs text-stone-800 line-clamp-2 leading-relaxed">${escapeHtml(q.q)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('modal-list').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-search-list').addEventListener('click', openFilteredListModal);
+    document.getElementById('btn-close-list-modal').addEventListener('click', () => {
+      document.getElementById('modal-list').classList.add('hidden');
+    });
+
+    document.getElementById('btn-open-answer-modal').addEventListener('click', () => {
+      document.getElementById('ans-modal-body').scrollTop = 0;
+      document.getElementById('modal-answer').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-answer-modal').addEventListener('click', () => {
+      document.getElementById('modal-answer').classList.add('hidden');
+    });
+    document.getElementById('modal-answer').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-answer') document.getElementById('modal-answer').classList.add('hidden');
+    });
+    document.getElementById('modal-list').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-list') document.getElementById('modal-list').classList.add('hidden');
+    });
+
+    function togglePracticedCurrent() {
+      const q = BANK.find(item => item.id === currentQuestionId);
+      if (!q) return;
+      state.practiced[q.id] = !state.practiced[q.id];
+      saveState();
+      renderPracticeQuestion(q);
+      showToast(state.practiced[q.id] ? '📝 已標記為已練習！' : '已取消已練習標記', 'info');
+    }
+
+    document.getElementById('prac-btn-practiced').addEventListener('click', togglePracticedCurrent);
+
+    document.getElementById('prac-btn-star').addEventListener('click', () => {
+      const q = BANK.find(item => item.id === currentQuestionId);
+      if (!q) return;
+      state.starred[q.id] = !state.starred[q.id];
+      saveState();
+      renderPracticeQuestion(q);
+      showToast(state.starred[q.id] ? '★ 已加入待複習' : '已取消待複習', 'info');
+    });
+
+    document.getElementById('prac-btn-master').addEventListener('click', () => {
+      const q = BANK.find(item => item.id === currentQuestionId);
+      if (!q) return;
+      state.mastered[q.id] = !state.mastered[q.id];
+      if (state.mastered[q.id]) state.practiced[q.id] = true;
+      saveState();
+      renderPracticeQuestion(q);
+      showToast(state.mastered[q.id] ? '✓ 已標記精熟！' : '已取消精熟', 'success');
+    });
+
+    document.getElementById('btn-copy-ans').addEventListener('click', () => {
+      const q = BANK.find(item => item.id === currentQuestionId);
+      if (!q) return;
+      const text = q.parts.map(p => `${p.label}\n${p.text}`).join('\n\n');
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      showToast('📋 已複製參考擬答！', 'success');
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const markedQs = BANK.filter(q => state.practiced[q.id] || state.starred[q.id] || state.mastered[q.id]);
+      if (markedQs.length === 0) {
+        showToast('尚無標記已練習、待複習或已精熟的題目可匯出！', 'warn');
+        return;
+      }
+      let out = '=== 中等學校教檢（108–115年）綜合與問答複習紀錄 ===\n\n';
+      markedQs.forEach((q, idx) => {
+        const subName = SUBJECTS.find(s => s.id === q.s)?.name || '';
+        const tags = [
+          state.practiced[q.id] ? '📝已練習' : '',
+          state.starred[q.id] ? '★待複習' : '',
+          state.mastered[q.id] ? '✓已精熟' : ''
+        ].filter(Boolean).join(' ');
+        out += `【${idx + 1}】${subName}｜${q.y}年度 ${q.num}（${tags}）\n`;
+        if (q.sc) out += `情境：${q.sc}\n`;
+        out += `題目：${q.q}\n`;
+        out += `--- 參考擬答 ---\n${q.parts.map(p => `${p.label}\n${p.text}`).join('\n')}\n`;
+        out += '='.repeat(55) + '\n\n';
+      });
+      const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `教檢綜合與問答複習紀錄_${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出複習紀錄 (.txt)！', 'success');
+    });
+
+    // 初始化
+    loadState();
+    renderHome();
+  </script>
+</body>
+</html>
